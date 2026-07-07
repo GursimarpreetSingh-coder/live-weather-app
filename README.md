@@ -44,7 +44,7 @@ This repository contains **two versions** of the project:
 ## 🌤 Basic Weather App
 
 <p align="center">
-<img src="./assets/weather-basic.png" width="100%">
+<img src="./weather-basic.png" width="100%">
 </p>
 
 ---
@@ -52,7 +52,7 @@ This repository contains **two versions** of the project:
 ## 🚀 Weather Desk (Modern UI)
 
 <p align="center">
-<img src="./assets/weather-desk.png" width="100%">
+<img src="./weather-desk.png" width="100%">
 </p>
 
 ---
