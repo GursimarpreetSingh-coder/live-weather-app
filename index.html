@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="api.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <section class="card">
+
+            <header>
+                <h2><i class="fa fa-map-marker"></i> <span id="location"></span></h2>
+                <h6 id="weather"></h6>
+            </header>
+
+            <article class="temperature">
+                <h4><span id="temp"></span><span class="deg">°C</span></h4>
+                <img id="icon" alt="Weather Icon">
+            </article>
+
+            <section class="more-info">
+                <p>Humidity: <span id="humidity"></span>%</p>
+                <p>Wind Speed: <span id="wind"></span> m/s</p>
+            </section>
+
+            <footer>
+                <button id="refresh" class="refresh"><i class="fa fa-refresh"></i></button>
+            </footer>
+
+        </section>
+    </main>
+
+    
+    <script>
+        const API_KEY = "128012e4112872ed8c3b654e12640def";
+        const CITY = "Ludhiana";
+
+        function getWeather() {
+            const link = `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&appid=${API_KEY}`;
+
+            const request = new XMLHttpRequest();
+            request.open("GET", link, true);
+            request.send();
+
+            request.onload = function () {
+                if (request.status >= 200 && request.status < 400) {
+
+                    const obj = JSON.parse(this.response);
+
+                    document.getElementById("weather").innerHTML = obj.weather[0].description;
+                    document.getElementById("location").innerHTML = obj.name;
+
+                    document.getElementById("temp").innerHTML =
+                        Math.round(obj.main.temp - 273.15);
+
+                    document.getElementById("humidity").innerHTML = obj.main.humidity;
+                    document.getElementById("wind").innerHTML = obj.wind.speed;
+
+                    document.getElementById("icon").src =
+                        `https://openweathermap.org/img/w/${obj.weather[0].icon}.png`;
+                } else {
+                    console.log("City data not available");
+                }
+            };
+        }
+
+        document.getElementById("refresh").addEventListener("click", getWeather);
+        getWeather();
+    </script>
+
+</body>
+</html>
